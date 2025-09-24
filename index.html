@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Civil Service Exam Practice Test - Error Recognition</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+  }
+  .question {
+    margin-bottom: 20px;
+  }
+  .answers {
+    list-style: none;
+    padding: 0;
+  }
+  .answers li {
+    margin: 5px 0;
+  }
+  .submit-btn {
+    margin-top: 20px;
+  }
+  .result, .explanation {
+    margin-top: 30px;
+    padding: 15px;
+    border-top: 2px solid #ccc;
+  }
+  .correct { color: green; }
+  .incorrect { color: red; }
+  .advertisement img {
+    width: 100%;
+    max-width: 400px;
+    display: block;
+    margin: 0 auto 15px;
+    border-radius: 5px;
+  }
+  .underlined {
+    position: relative;
+    display: inline-block;
+  }
+  .underlined::after {
+    content: attr(data-label);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7em;
+    font-weight: bold;
+    margin-top: 1px;
+  }
+</style>
+</head>
+<body>
+
+<h1>CIVIL SERVICE EXAM PRETEST 1</h1>
+<h3>CREATED BY: CSE LEARNING ESSENTIALS</h3>
+<h2>SECTION 1: VERBAL ABILITY</h2>
+<h3>PART 3: ERROR RECOGNITION</h3>
+<p><strong>10-ITEM TEST</strong> | <strong>PASSING SCORE: 8</strong></p>
+
+<p><em>Directions:</em> For each sentence, choose the word or phrase that must be removed or replaced in order to make the sentence grammatically correct. Choose the option E if the sentence has no errors.</p>
+
+<form id="quiz-form">
+  <div id="questions-container"></div>
+  <div class="submit-btn">
+    <button type="button" onclick="submitQuiz()">Submit</button>
+  </div>
+</form>
+
+<div id="result" class="result"></div>
+<div id="explanation" class="explanation" style="display:none;"></div>
+
+<div class="social-link">
+  <p>Follow us on <a href="https://www.facebook.com/cselearningessentials/" target="_blank">Facebook</a> for more updates!</p>
+  <p>Subscribe to our YouTube Channel <a href="https://www.youtube.com/@cselearningessentialsph2023" target="_blank">here</a> for more content!</p>
+</div>
+
+<div class="advertisement">
+  <img src="images/advertisement.png" alt="Civil Service Exam Reviewer E-book">
+  <p>Avail our latest Civil Service Exam Reviewer E-books. Direct message us for more details!</p>
+</div>
+
+<script>
+const questions = [
+{
+sentence:`1. Either <span class="underlined" data-label="A"><u>practicing</u></span> math puzzles or <span class="underlined" data-label="B"><u>solving</u></span> logic riddles greatly <span class="underlined" data-label="C"><u>enhance</u></span> the <span class="underlined" data-label="D"><u>problem-solving skills</u></span> of a strategic thinker.`,
+options:["A. practicing","B. solving","C. enhance","D. problem-solving skills","E. NO ERROR"],
+correct:"C",
+topic:"Subject-Verb Agreement",
+explanation:"Singular subject (Either…or) requires singular verb 'enhances'.",
+correction:"Either practicing math puzzles or solving logic riddles greatly enhances the problem-solving skills of a strategic thinker."
+},
+{
+sentence:`2. The committee <span class="underlined" data-label="A"><u>made</u></span> <span class="underlined" data-label="B"><u>their</u></span> <span class="underlined" data-label="C"><u>decision</u></span> after a <span class="underlined" data-label="D"><u>lengthy</u></span> discussion.`,
+options:["A. made","B. their","C. decision","D. lengthy","E. NO ERROR"],
+correct:"B",
+topic:"Pronoun-Antecedent Agreement",
+explanation:"Committee is singular, so pronoun should be 'its'.",
+correction:"The committee made its decision after a lengthy discussion."
+},
+{
+sentence:`3. The teacher <span class="underlined" data-label="A"><u>insisted that</u></span> the student <span class="underlined" data-label="B"><u>completes</u></span> <span class="underlined" data-label="C"><u>his or her</u></span> assignment <span class="underlined" data-label="D"><u>by</u></span> the end of the week.`,
+options:["A. insisted that","B. completes","C. his or her","D. by","E. NO ERROR"],
+correct:"B",
+topic:"Subjunctive Mood",
+explanation:"After 'insisted that', the verb should be in base form: 'complete'.",
+correction:"The teacher insisted that the student complete his or her assignment by the end of the week."
+},
+{
+sentence:`4. <span class="underlined" data-label="A"><u>Overcame</u></span> with fear, she <span class="underlined" data-label="B"><u>stood frozen</u></span> at the edge of the cliff, unable <span class="underlined" data-label="C"><u>to move or speak</u></span> as the wind <span class="underlined" data-label="D"><u>howled</u></span> around her.`,
+options:["A. Overcame","B. stood frozen","C. to move or speak","D. howled","E. NO ERROR"],
+correct:"A",
+topic:"Verbals and Participial Phrase",
+explanation:"Should be 'Overcome' (past participle), not 'Overcame'.",
+correction:"Overcome with fear, she stood frozen at the edge of the cliff…"
+},
+{
+sentence:`5. Because English is the official language <span class="underlined" data-label="A"><u>used</u></span> in government, <span class="underlined" data-label="B"><u>all official documents</u></span>, legal proceedings, and public communications <span class="underlined" data-label="C"><u>are conducted</u></span> in <span class="underlined" data-label="D"><u>English.</u>`,
+options:["A. used","B. all official documents","C. are conducted","D. English","E. NO ERROR"],
+correct:"E",
+topic:"No Error",
+explanation:"Sentence is grammatically correct as written.",
+correction:"No changes needed."
+},
+{
+sentence:`6. One of the strategies that <span class="underlined" data-label="A"><u>are</u></span> being <span class="underlined" data-label="B"><u>developed by</u></span> the marketing team <span class="underlined" data-label="C"><u>aim</u></span> <span class="underlined" data-label="D"><u>to increase</u></span> brand awareness.`,
+options:["A. are","B. developed by","C. aim","D. to increase","E. NO ERROR"],
+correct:"C",
+topic:"Subject-Verb Agreement",
+explanation:"Subject is 'One', so verb should be singular 'aims'.",
+correction:"One of the strategies that are being developed by the marketing team aims to increase brand awareness."
+},
+{
+sentence:`7. Since 2020, I <span class="underlined" data-label="A"><u>worked</u></span> remotely, <span class="underlined" data-label="B"><u>adjusting</u></span> to new routines and finding <span class="underlined" data-label="C"><u>ways to stay connected</u></span> with my <span class="underlined" data-label="D"><u>colleagues</u></span>.`,
+options:["A. worked","B. adjusting","C. ways to stay connected","D. colleagues","E. NO ERROR"],
+correct:"A",
+topic:"Verb Tense",
+explanation:"With 'Since 2020', use present perfect continuous: 'have been working'.",
+correction:"Since 2020, I have been working remotely, adjusting to new routines and finding ways to stay connected with my colleagues."
+},
+{
+sentence:`8. <span class="underlined" data-label="A"><u>Running</u></span>, <span class="underlined" data-label="B"><u>swimming</u></span>, and <span class="underlined" data-label="C"><u>to hike</u></span> in the mountains <span class="underlined" data-label="D"><u>were</u></span> among his favorite activities during the summer.`,
+options:["A. Running","B. swimming","C. to hike","D. were","E. NO ERROR"],
+correct:"C",
+topic:"Faulty Parallelism",
+explanation:"Verb forms must be parallel: Running, swimming, and hiking.",
+correction:"Running, swimming, and hiking in the mountains were among his favorite activities during the summer."
+},
+{
+sentence:`9. The speech <span class="underlined" data-label="A"><u>was filled with</u></span> <span class="underlined" data-label="B"><u>illusions</u></span> to famous historical events, <span class="underlined" data-label="C"><u>drawing</u></span> parallels <span class="underlined" data-label="D"><u>between</u></span> past struggles and current challenges.`,
+options:["A. was filled with","B. illusions","C. drawing","D. between","E. NO ERROR"],
+correct:"B",
+topic:"Word Usage",
+explanation:"Should be 'allusions' (references), not 'illusions' (false perceptions).",
+correction:"The speech was filled with allusions to famous historical events…"
+},
+{
+sentence:`10. I <span class="underlined" data-label="A"><u>can’t hardly</u></span> <span class="underlined" data-label="B"><u>believe</u></span> that the <span class="underlined" data-label="C"><u>vacation</u></span> <span class="underlined" data-label="D"><u>is</u></span> almost over.`,
+options:["A. can’t hardly","B. believe","C. vacation","D. is","E. NO ERROR"],
+correct:"A",
+topic:"Double Negative",
+explanation:"'Can’t hardly' is incorrect; use 'can hardly'.",
+correction:"I can hardly believe that the vacation is almost over."
+}
+];
+
+const container = document.getElementById("questions-container");
+
+questions.forEach((q, idx) => {
+  const num = idx + 1;
+  let html = `<div class='question'><p><strong>${q.sentence}</strong></p><ul class='answers'>`;
+  q.options.forEach(opt => {
+    const letter = opt[0];
+    html += `<li><label><input type='radio' name='q${num}' value='${letter}'> ${opt}</label></li>`;
+  });
+  html += `</ul></div>`;
+  container.innerHTML += html;
+});
+
+function submitQuiz() {
+  let score = 0, resultHTML = '', explanationHTML = '<h3>Answer Explanations:</h3><ol>';
+  const unanswered = [];
+
+  questions.forEach((q, idx) => {
+    const num = idx + 1;
+    const selected = document.querySelector(`input[name='q${num}']:checked`);
+    const answer = q.correct;
+
+    if (!selected) {
+      unanswered.push(num);
+      return;
+    }
+
+    if (selected.value === answer) {
+      resultHTML += `<p class='correct'>Q${num}: Correct ✅</p>`;
+      score++;
+    } else {
+      resultHTML += `<p class='incorrect'>Q${num}: Incorrect ❌. Correct answer: ${answer}</p>`;
+    }
+
+    explanationHTML += `
+    <li>
+      <strong>Answer:</strong> ${answer}<br>
+      <strong>Topic:</strong> ${q.topic}<br>
+      <strong>Explanation:</strong> ${q.explanation}<br>
+      <em>Correct Sentence:</em> ${q.correction}
+    </li>`;
+  });
+
+  if (unanswered.length > 0) {
+    alert(`Please answer all questions. Missing: ${unanswered.join(", ")}`);
+    return;
+  }
+
+  explanationHTML += '</ol>';
+
+  let status = score >= 8 ? "Passed ✅" : "Failed ❌";
+  document.getElementById("result").innerHTML = `<h3>Your Score: ${score}/10 - ${status}</h3>${resultHTML}`;
+  document.getElementById("explanation").innerHTML = explanationHTML;
+  document.getElementById("explanation").style.display = "block";
+  document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
